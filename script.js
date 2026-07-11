@@ -169,6 +169,8 @@ document.querySelectorAll('.stat-num').forEach(el => countIO.observe(el));
 // ⚠️ La toute première inscription déclenche un email de FormSubmit à workmastour@gmail.com avec un lien
 // "Activate Form" à cliquer une seule fois — ensuite tout arrive automatiquement.
 const WAITLIST_ENDPOINT = "https://formsubmit.co/ajax/workmastour@gmail.com";
+// Copie chaque inscription dans un Google Sheet centralisé (en plus de l'email FormSubmit).
+const SHEET_ENDPOINT = "https://script.google.com/macros/s/AKfycbxknEIQO7QLiWoClZ5AbEXq1VGJlRUxBn5Id6M-LEARoDFgyCwheHm3zQPJamIS5kU8fw/exec";
 
 // Empêche une même adresse (sur ce navigateur) de se réinscrire plusieurs fois.
 function getSubmittedEmails(){
@@ -201,6 +203,14 @@ document.querySelectorAll('[data-waitlist]').forEach(form => {
     label.textContent = "Envoi…";
 
     try {
+      // Copie dans le Google Sheet — fire-and-forget, ne bloque pas le reste si ça échoue.
+      fetch(SHEET_ENDPOINT, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain" },
+        body: JSON.stringify({ email: email })
+      }).catch(() => {});
+
       const res = await fetch(WAITLIST_ENDPOINT, {
         method: "POST",
         headers: { "Accept": "application/json", "Content-Type": "application/json" },
