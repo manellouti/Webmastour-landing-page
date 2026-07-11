@@ -271,5 +271,5 @@ h1 { animation: fade-up .6s .2s ease both; }
   .card { padding: 26px 22px; }
   .wl-form { flex-direction:column; }
   .btn-primary { width:100%; justify-content:center; }
-  .wl-form input[type=email] { width:100%; }
+  .wl-form input[type=email] { width:100%; flex:none; }
 }
